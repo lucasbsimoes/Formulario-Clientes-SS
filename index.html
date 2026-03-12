@@ -1,10 +1,85 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulário de Estrutura Organizacional</title>
     <style>
+        :root {
+            --bg-body: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 50%, #f3e5f5 100%);
+            --bg-card: #ffffff;
+            --bg-card-hover: #fafafa;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-label: #333333;
+            --border-color: #dddddd;
+            --input-bg: #ffffff;
+            --input-border: #dddddd;
+            --input-focus: #e91e63;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.15);
+            --instrucoes-bg: #e3f2fd;
+            --instrucoes-border: #2196F3;
+            --instrucoes-text: #1565c0;
+            --instrucoes-li: #1976D2;
+            --legenda-bg: #ffffff;
+            --summary-bg: #f8f9fa;
+            --summary-border: #e0e0e0;
+            --toast-bg: #333333;
+            --header-accent: #e91e63;
+            --search-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: linear-gradient(135deg, #1a0a0f 0%, #0a1a2e 50%, #150a1f 100%);
+            --bg-card: #1e1e2e;
+            --bg-card-hover: #252535;
+            --text-primary: #e0e0e0;
+            --text-secondary: #aaaaaa;
+            --text-label: #cccccc;
+            --border-color: #444455;
+            --input-bg: #2a2a3e;
+            --input-border: #555566;
+            --input-focus: #f06292;
+            --shadow: 0 10px 30px rgba(0,0,0,0.4);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.55);
+            --instrucoes-bg: #0d1f35;
+            --instrucoes-border: #1565c0;
+            --instrucoes-text: #90caf9;
+            --instrucoes-li: #64b5f6;
+            --legenda-bg: #1e1e2e;
+            --summary-bg: #252535;
+            --summary-border: #444455;
+            --toast-bg: #2a2a3e;
+            --header-accent: #f06292;
+            --search-bg: #2a2a3e;
+        }
+
+        [data-theme="dark"] .contato-card.diretor {
+            background: #2a2700 !important;
+            border-color: #b8860b !important;
+        }
+        [data-theme="dark"] .contato-card.gestao {
+            background: #2a0a18 !important;
+            border-color: #c2185b !important;
+        }
+        [data-theme="dark"] .contato-card.ponto-focal {
+            background: #0a1a2e !important;
+            border-color: #1565c0 !important;
+        }
+        [data-theme="dark"] .contato-card.n1 {
+            background: #0a2010 !important;
+            border-color: #2e7d32 !important;
+        }
+        [data-theme="dark"] .contato-card.fiscal {
+            background: #2a1500 !important;
+            border-color: #e65100 !important;
+        }
+        [data-theme="dark"] .contato-card.outro {
+            background: #1a0a2e !important;
+            border-color: #6a1b9a !important;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,9 +88,10 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 50%, #f3e5f5 100%);
+            background: var(--bg-body);
             min-height: 100vh;
             padding: 20px;
+            transition: background 0.3s ease;
         }
 
         .container {
@@ -24,31 +100,185 @@
         }
 
         .header {
-            background: white;
+            background: var(--bg-card);
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
             padding: 40px;
             margin-bottom: 30px;
             text-align: center;
+            position: relative;
+            transition: background 0.3s, box-shadow 0.3s;
         }
 
         .header h1 {
-            color: #333;
+            color: var(--text-primary);
             font-size: 2.5em;
             margin-bottom: 10px;
         }
 
         .header p {
-            color: #666;
+            color: var(--text-secondary);
             font-size: 1.1em;
         }
 
-        .section {
-            background: white;
+        /* Dark mode toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            background: var(--summary-bg);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--header-accent);
+            color: var(--header-accent);
+        }
+
+        /* Auto-save badge */
+        .autosave-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--summary-bg);
+            border: 2px solid var(--summary-border);
+            border-radius: 50px;
+            padding: 6px 14px;
+            font-size: 0.8em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .autosave-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Search bar */
+        .search-bar {
+            background: var(--bg-card);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: 2px solid var(--input-border);
+            background: var(--search-bg);
+            color: var(--text-primary);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--input-focus);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-bar label {
+            color: var(--text-label);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .contact-count-badge {
+            background: var(--header-accent);
+            color: white;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 4px 12px;
+            font-size: 0.85em;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Summary panel */
+        .summary-panel {
+            background: var(--summary-bg);
+            border: 2px solid var(--summary-border);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .summary-panel h4 {
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .summary-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .summary-chip {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 2px solid;
+            transition: transform 0.2s;
+        }
+
+        .summary-chip:hover { transform: scale(1.05); }
+
+        .summary-chip.diretor    { background: #fff9c4; border-color: #ffd54f; color: #5d4037; }
+        .summary-chip.gestao     { background: #fce4ec; border-color: #f48fb1; color: #880e4f; }
+        .summary-chip.ponto-focal{ background: #e3f2fd; border-color: #64b5f6; color: #0d47a1; }
+        .summary-chip.n1         { background: #e8f5e9; border-color: #81c784; color: #1b5e20; }
+        .summary-chip.fiscal     { background: #ffe0b2; border-color: #ffb74d; color: #bf360c; }
+        .summary-chip.outro      { background: #f3e5f5; border-color: #ba68c8; color: #4a148c; }
+
+        [data-theme="dark"] .summary-chip.diretor     { background: #2a2700; border-color: #b8860b; color: #ffe082; }
+        [data-theme="dark"] .summary-chip.gestao      { background: #2a0a18; border-color: #c2185b; color: #f48fb1; }
+        [data-theme="dark"] .summary-chip.ponto-focal { background: #0a1a2e; border-color: #1565c0; color: #90caf9; }
+        [data-theme="dark"] .summary-chip.n1          { background: #0a2010; border-color: #2e7d32; color: #a5d6a7; }
+        [data-theme="dark"] .summary-chip.fiscal      { background: #2a1500; border-color: #e65100; color: #ffcc80; }
+        [data-theme="dark"] .summary-chip.outro       { background: #1a0a2e; border-color: #6a1b9a; color: #ce93d8; }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
             padding: 30px;
             margin-bottom: 20px;
+            transition: background 0.3s, box-shadow 0.3s;
         }
 
         .form-group {
@@ -58,7 +288,7 @@
         label {
             display: block;
             font-weight: 600;
-            color: #333;
+            color: var(--text-label);
             margin-bottom: 8px;
             font-size: 0.95em;
         }
@@ -66,15 +296,21 @@
         input, select, textarea {
             width: 100%;
             padding: 12px 15px;
-            border: 2px solid #ddd;
+            border: 2px solid var(--input-border);
             border-radius: 10px;
             font-size: 1em;
-            transition: border-color 0.3s;
+            transition: border-color 0.3s, background 0.3s, color 0.3s;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-secondary);
         }
 
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: #e91e63;
+            border-color: var(--input-focus);
         }
 
         textarea {
@@ -83,7 +319,7 @@
         }
 
         .contato-card {
-            border: 2px solid #ddd;
+            border: 2px solid var(--border-color);
             border-radius: 15px;
             padding: 25px;
             margin-bottom: 20px;
@@ -91,61 +327,72 @@
             transition: all 0.3s;
         }
 
-        .contato-card.diretor {
-            background: #fff9c4;
-            border-color: #ffd54f;
+        .contato-card:hover {
+            box-shadow: var(--shadow-hover);
         }
 
-        .contato-card.gestao {
-            background: #fce4ec;
-            border-color: #f48fb1;
+        .contato-card.hidden {
+            display: none;
         }
 
-        .contato-card.ponto-focal {
-            background: #e3f2fd;
-            border-color: #64b5f6;
-        }
-
-        .contato-card.n1 {
-            background: #e8f5e9;
-            border-color: #81c784;
-        }
-
-        .contato-card.fiscal {
-            background: #ffe0b2;
-            border-color: #ffb74d;
-        }
-
-        .contato-card.outro {
-            background: #f3e5f5;
-            border-color: #ba68c8;
-        }
+        .contato-card.diretor     { background: #fff9c4; border-color: #ffd54f; }
+        .contato-card.gestao      { background: #fce4ec; border-color: #f48fb1; }
+        .contato-card.ponto-focal { background: #e3f2fd; border-color: #64b5f6; }
+        .contato-card.n1          { background: #e8f5e9; border-color: #81c784; }
+        .contato-card.fiscal      { background: #ffe0b2; border-color: #ffb74d; }
+        .contato-card.outro       { background: #f3e5f5; border-color: #ba68c8; }
 
         .contato-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .contato-header h3 {
-            color: #333;
-            font-size: 1.3em;
+            color: var(--text-primary);
+            font-size: 1.2em;
+        }
+
+        .contato-actions {
+            display: flex;
+            gap: 8px;
         }
 
         .btn-remove {
             background: #f44336;
             color: white;
             border: none;
-            padding: 8px 15px;
+            padding: 8px 14px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            transition: background 0.3s;
+            font-size: 0.85em;
+            transition: background 0.3s, transform 0.2s;
         }
 
         .btn-remove:hover {
             background: #d32f2f;
+            transform: scale(1.05);
+        }
+
+        .btn-duplicate {
+            background: #FF9800;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-duplicate:hover {
+            background: #F57C00;
+            transform: scale(1.05);
         }
 
         .row {
@@ -181,7 +428,7 @@
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
         }
 
         .btn-secondary {
@@ -193,7 +440,7 @@
 
         .btn-secondary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
         }
 
         .btn-success {
@@ -205,43 +452,55 @@
 
         .btn-success:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
         }
 
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+        .btn-json {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+            color: white;
+            width: 100%;
+            margin-top: 10px;
         }
 
-        .alert {
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-weight: 500;
+        .btn-json:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(156, 39, 176, 0.4);
         }
 
-        .alert-success {
-            background: #c8e6c9;
-            color: #2e7d32;
-            border: 2px solid #4caf50;
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+            color: white;
+            width: 100%;
+            margin-top: 10px;
         }
 
-        .alert-info {
-            background: #e3f2fd;
-            color: #1565c0;
-            border: 2px solid #2196F3;
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        .export-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .export-row .btn {
+            width: 100%;
+            margin-top: 0;
         }
 
         .legenda {
-            background: white;
+            background: var(--legenda-bg);
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
             padding: 30px;
             margin-top: 30px;
+            transition: background 0.3s, box-shadow 0.3s;
         }
 
         .legenda h3 {
-            color: #333;
+            color: var(--text-primary);
             margin-bottom: 20px;
             font-size: 1.3em;
         }
@@ -258,6 +517,10 @@
             gap: 10px;
         }
 
+        .legenda-item strong {
+            color: var(--text-primary);
+        }
+
         .legenda-color {
             width: 30px;
             height: 30px;
@@ -265,66 +528,39 @@
             border: 2px solid;
         }
 
-        .legenda-color.diretor {
-            background: #fff9c4;
-            border-color: #ffd54f;
-        }
-
-        .legenda-color.gestao {
-            background: #fce4ec;
-            border-color: #f48fb1;
-        }
-
-        .legenda-color.ponto-focal {
-            background: #e3f2fd;
-            border-color: #64b5f6;
-        }
-
-        .legenda-color.n1 {
-            background: #e8f5e9;
-            border-color: #81c784;
-        }
-
-        .legenda-color.fiscal {
-            background: #ffe0b2;
-            border-color: #ffb74d;
-        }
-
-        .legenda-color.outro {
-            background: #f3e5f5;
-            border-color: #ba68c8;
-        }
+        .legenda-color.diretor     { background: #fff9c4; border-color: #ffd54f; }
+        .legenda-color.gestao      { background: #fce4ec; border-color: #f48fb1; }
+        .legenda-color.ponto-focal { background: #e3f2fd; border-color: #64b5f6; }
+        .legenda-color.n1          { background: #e8f5e9; border-color: #81c784; }
+        .legenda-color.fiscal      { background: #ffe0b2; border-color: #ffb74d; }
+        .legenda-color.outro       { background: #f3e5f5; border-color: #ba68c8; }
 
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.8em;
-            }
-            
-            .row {
-                grid-template-columns: 1fr;
-            }
-
-            .legenda-items {
-                grid-template-columns: 1fr;
-            }
+            .header h1     { font-size: 1.8em; }
+            .row           { grid-template-columns: 1fr; }
+            .legenda-items { grid-template-columns: 1fr; }
+            .export-row    { grid-template-columns: 1fr; }
+            .theme-toggle  { position: static; margin-top: 15px; width: fit-content; margin: 15px auto 0; }
+            .autosave-badge{ position: static; margin-bottom: 10px; width: fit-content; margin: 0 auto 10px; }
         }
 
         .instrucoes {
-            background: #e3f2fd;
-            border: 2px solid #2196F3;
+            background: var(--instrucoes-bg);
+            border: 2px solid var(--instrucoes-border);
             border-radius: 15px;
             padding: 25px;
             margin-top: 20px;
+            transition: background 0.3s, border-color 0.3s;
         }
 
         .instrucoes h3 {
-            color: #1565c0;
+            color: var(--instrucoes-text);
             margin-bottom: 15px;
         }
 
         .instrucoes ul {
             list-style: none;
-            color: #1976D2;
+            color: var(--instrucoes-li);
         }
 
         .instrucoes li {
@@ -341,16 +577,87 @@
             color: #4CAF50;
         }
 
-        .required {
-            color: #f44336;
+        .required { color: #f44336; }
+
+        /* Toast notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--toast-bg);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            font-size: 0.95em;
+            font-weight: 500;
+            max-width: 320px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .toast.error   { border-left-color: #f44336; }
+        .toast.warning { border-left-color: #FF9800; }
+        .toast.info    { border-left-color: #2196F3; }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to   { transform: translateX(0);     opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0);     opacity: 1; }
+            to   { transform: translateX(100px); opacity: 0; }
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .empty-state.visible { display: block; }
+
+        /* Input validation highlight */
+        input.invalid, select.invalid, textarea.invalid {
+            border-color: #f44336 !important;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%       { transform: translateX(-5px); }
+            75%       { transform: translateX(5px); }
         }
     </style>
 </head>
 <body>
+    <div id="toast-container"></div>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>🏢 Estrutura Organizacional da Empresa</h1>
+            <div class="autosave-badge">
+                <div class="autosave-dot"></div>
+                Auto-save ativo
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+                <span id="theme-icon">🌙</span>
+                <span id="theme-label">Modo Escuro</span>
+            </button>
+            <h1>🏢 Estrutura Organizacional</h1>
             <p>Preencha as informações dos principais contatos e a hierarquia da sua empresa</p>
         </div>
 
@@ -358,21 +665,52 @@
         <div class="section">
             <div class="form-group">
                 <label>🏢 Nome da Empresa <span class="required">*</span></label>
-                <input type="text" id="nomeCliente" placeholder="Ex: Empresa ABC Ltda" required>
+                <input type="text" id="nomeCliente" placeholder="Ex: Empresa ABC Ltda"
+                       oninput="autoSave()" required>
+            </div>
+        </div>
+
+        <!-- Busca -->
+        <div class="search-bar">
+            <label>🔍 Buscar:</label>
+            <input type="text" id="searchInput" placeholder="Filtrar por nome, cargo ou nível..."
+                   oninput="filtrarContatos()">
+            <span class="contact-count-badge" id="contact-count-badge">0 contatos</span>
+        </div>
+
+        <!-- Painel de Resumo -->
+        <div class="summary-panel" id="summary-panel">
+            <h4>Resumo por Nível</h4>
+            <div class="summary-items" id="summary-items">
+                <span style="color: var(--text-secondary); font-size: 0.9em;">Nenhum contato adicionado ainda.</span>
             </div>
         </div>
 
         <!-- Contatos -->
         <div id="contatos-container"></div>
+        <div class="empty-state" id="empty-state">
+            <p style="font-size: 2em;">🔍</p>
+            <p>Nenhum contato encontrado para "<span id="search-term"></span>"</p>
+        </div>
 
         <!-- Botão Adicionar Contato -->
         <button class="btn btn-secondary" onclick="adicionarContato()">
-            ➕ Adicionar Mais um Contato
+            ➕ Adicionar Contato
         </button>
 
-        <!-- Botão Enviar -->
-        <button class="btn btn-success" onclick="enviarFormulario()">
-            📤 Gerar Estrutura Organizacional
+        <!-- Botões de Export -->
+        <div class="export-row" style="margin-top: 10px;">
+            <button class="btn btn-success" onclick="exportarCSV()">
+                📊 Exportar CSV
+            </button>
+            <button class="btn btn-json" onclick="exportarJSON()">
+                📋 Exportar JSON
+            </button>
+        </div>
+
+        <!-- Botão Limpar Tudo -->
+        <button class="btn btn-danger" onclick="confirmarLimpar()">
+            🗑️ Limpar Tudo
         </button>
 
         <!-- Instruções -->
@@ -383,9 +721,11 @@
                 <li>Adicione as informações de cada pessoa da estrutura organizacional</li>
                 <li>Comece pelos Diretores, depois Gestão, e assim por diante</li>
                 <li>Você pode adicionar quantos contatos precisar</li>
-                <li>Selecione o nível hierárquico que melhor descreve cada pessoa</li>
+                <li>Use o botão <strong>Duplicar</strong> para copiar um contato rapidamente</li>
+                <li>Use a barra de busca para filtrar contatos por nome, cargo ou nível</li>
+                <li>Seus dados são salvos automaticamente no navegador</li>
                 <li>Campos marcados com <span class="required">*</span> são obrigatórios</li>
-                <li>Ao finalizar, clique em "Gerar Estrutura Organizacional"</li>
+                <li>Exporte em CSV (para Excel) ou JSON (para sistemas)</li>
             </ul>
         </div>
 
@@ -424,178 +764,381 @@
     <script>
         let contatoCount = 0;
 
-        function getClasseTipo(tipo) {
-            const classes = {
-                'Diretor': 'diretor',
-                'Gestão': 'gestao',
-                'Ponto Focal': 'ponto-focal',
-                'N1': 'n1',
-                'Fiscal': 'fiscal',
-                'Outro': 'outro'
-            };
-            return classes[tipo] || '';
+        /* ─── TEMA ─────────────────────────────────────────── */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const dark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', dark ? 'light' : 'dark');
+            document.getElementById('theme-icon').textContent  = dark ? '🌙' : '☀️';
+            document.getElementById('theme-label').textContent = dark ? 'Modo Escuro' : 'Modo Claro';
+            localStorage.setItem('theme', dark ? 'light' : 'dark');
         }
 
-        function adicionarContato() {
+        function carregarTema() {
+            const saved = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+            if (saved === 'dark') {
+                document.getElementById('theme-icon').textContent  = '☀️';
+                document.getElementById('theme-label').textContent = 'Modo Claro';
+            }
+        }
+
+        /* ─── TOAST ─────────────────────────────────────────── */
+        function showToast(message, type = 'success', duration = 3500) {
+            const container = document.getElementById('toast-container');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${icons[type] || ''}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        /* ─── MÁSCARA DE TELEFONE ──────────────────────────── */
+        function mascaraTelefone(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 10) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+            } else if (v.length > 6) {
+                v = v.replace(/^(\d{2})(\d{4,5})(\d{0,4})$/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d+)$/, '($1) $2');
+            } else if (v.length > 0) {
+                v = v.replace(/^(\d+)$/, '($1');
+            }
+            input.value = v;
+            autoSave();
+        }
+
+        /* ─── HELPERS ───────────────────────────────────────── */
+        function getClasseTipo(tipo) {
+            const m = {
+                'Diretor': 'diretor', 'Gestão': 'gestao', 'Ponto Focal': 'ponto-focal',
+                'N1': 'n1', 'Fiscal': 'fiscal', 'Outro': 'outro'
+            };
+            return m[tipo] || '';
+        }
+
+        /* ─── ADICIONAR CONTATO ─────────────────────────────── */
+        function adicionarContato(dados = null) {
             contatoCount++;
+            const id = contatoCount;
             const container = document.getElementById('contatos-container');
-            
-            const contatoHTML = `
-                <div class="section contato-card diretor" id="contato-${contatoCount}" data-tipo="Diretor">
+
+            const tipo  = dados ? dados.tipo  : 'Diretor';
+            const nome  = dados ? dados.nome  : '';
+            const email = dados ? dados.email : '';
+            const tel   = dados ? dados.telefone : '';
+            const cargo = dados ? dados.cargo : '';
+            const obs   = dados ? dados.observacoes : '';
+
+            const html = `
+                <div class="contato-card ${getClasseTipo(tipo)}" id="contato-${id}" data-tipo="${tipo}">
                     <div class="contato-header">
-                        <h3>👤 Contato #${contatoCount}</h3>
-                        ${contatoCount > 1 ? `<button class="btn-remove" onclick="removerContato(${contatoCount})">🗑️ Remover</button>` : ''}
+                        <h3>👤 Contato #${id}</h3>
+                        <div class="contato-actions">
+                            <button class="btn-duplicate" onclick="duplicarContato(${id})" title="Duplicar contato">📋 Duplicar</button>
+                            <button class="btn-remove"    onclick="removerContato(${id})"  title="Remover contato">🗑️ Remover</button>
+                        </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class="form-group">
                             <label>Nível Hierárquico <span class="required">*</span></label>
-                            <select class="tipo-select" onchange="atualizarCorCard(${contatoCount}, this.value)" required>
-                                <option value="Diretor">Diretor</option>
-                                <option value="Gestão">Gestão</option>
-                                <option value="Ponto Focal">Ponto Focal</option>
-                                <option value="N1">N1</option>
-                                <option value="Fiscal">Fiscal</option>
-                                <option value="Outro">Outro</option>
+                            <select class="tipo-select" onchange="atualizarCorCard(${id}, this.value); autoSave()" required>
+                                <option value="Diretor"    ${tipo==='Diretor'    ?'selected':''}>Diretor</option>
+                                <option value="Gestão"     ${tipo==='Gestão'     ?'selected':''}>Gestão</option>
+                                <option value="Ponto Focal"${tipo==='Ponto Focal'?'selected':''}>Ponto Focal</option>
+                                <option value="N1"         ${tipo==='N1'         ?'selected':''}>N1</option>
+                                <option value="Fiscal"     ${tipo==='Fiscal'     ?'selected':''}>Fiscal</option>
+                                <option value="Outro"      ${tipo==='Outro'      ?'selected':''}>Outro</option>
                             </select>
                         </div>
-                        
+
                         <div class="form-group">
                             <label>Nome Completo <span class="required">*</span></label>
-                            <input type="text" placeholder="Ex: João Silva" required>
+                            <input type="text" value="${escapar(nome)}"
+                                   placeholder="Ex: João Silva" oninput="autoSave()" required>
                         </div>
-                        
+
                         <div class="form-group">
                             <label>Email <span class="required">*</span></label>
-                            <input type="email" placeholder="Ex: joao.silva@empresa.com" required>
+                            <input type="email" value="${escapar(email)}"
+                                   placeholder="Ex: joao.silva@empresa.com" oninput="autoSave()" required>
                         </div>
-                        
+
                         <div class="form-group">
                             <label>Telefone <span class="required">*</span></label>
-                            <input type="tel" placeholder="Ex: (11) 98765-4321" required>
+                            <input type="tel" value="${escapar(tel)}"
+                                   placeholder="Ex: (11) 98765-4321"
+                                   oninput="mascaraTelefone(this)" required>
                         </div>
-                        
+
                         <div class="form-group full-width">
                             <label>Cargo/Posição na Empresa <span class="required">*</span></label>
-                            <input type="text" placeholder="Ex: Gerente de Projetos, CEO, Analista Financeiro" required>
+                            <input type="text" value="${escapar(cargo)}"
+                                   placeholder="Ex: Gerente de Projetos, CEO, Analista Financeiro"
+                                   oninput="autoSave()" required>
                         </div>
-                        
+
                         <div class="form-group full-width">
                             <label>Observações</label>
-                            <textarea placeholder="Informações adicionais sobre este contato..."></textarea>
+                            <textarea placeholder="Informações adicionais..." oninput="autoSave()">${escapar(obs)}</textarea>
                         </div>
                     </div>
                 </div>
             `;
-            
-            container.insertAdjacentHTML('beforeend', contatoHTML);
+
+            container.insertAdjacentHTML('beforeend', html);
+            atualizarResumo();
+            atualizarBadge();
         }
 
+        function escapar(str) {
+            if (!str) return '';
+            return str.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        /* ─── REMOVER ───────────────────────────────────────── */
         function removerContato(id) {
-            const elemento = document.getElementById(`contato-${id}`);
-            if (elemento) {
-                elemento.remove();
-            }
+            const el = document.getElementById(`contato-${id}`);
+            if (!el) return;
+            el.style.transition = 'opacity 0.3s, transform 0.3s';
+            el.style.opacity = '0';
+            el.style.transform = 'scale(0.95)';
+            setTimeout(() => { el.remove(); atualizarResumo(); atualizarBadge(); autoSave(); }, 300);
         }
 
+        /* ─── DUPLICAR ──────────────────────────────────────── */
+        function duplicarContato(id) {
+            const card = document.getElementById(`contato-${id}`);
+            if (!card) return;
+            const inputs = card.querySelectorAll('input, select, textarea');
+            adicionarContato({
+                tipo: inputs[0].value,
+                nome: inputs[1].value,
+                email: inputs[2].value,
+                telefone: inputs[3].value,
+                cargo: inputs[4].value,
+                observacoes: inputs[5].value
+            });
+            showToast('Contato duplicado com sucesso!', 'info');
+        }
+
+        /* ─── COR DO CARD ───────────────────────────────────── */
         function atualizarCorCard(id, tipo) {
             const card = document.getElementById(`contato-${id}`);
-            if (card) {
-                card.className = `section contato-card ${getClasseTipo(tipo)}`;
-                card.dataset.tipo = tipo;
-            }
+            if (!card) return;
+            card.className = `contato-card ${getClasseTipo(tipo)}`;
+            card.dataset.tipo = tipo;
+            atualizarResumo();
         }
 
+        /* ─── RESUMO ────────────────────────────────────────── */
+        function atualizarResumo() {
+            const cards = document.querySelectorAll('.contato-card');
+            const counts = {};
+            cards.forEach(c => {
+                const t = c.dataset.tipo || 'Outro';
+                counts[t] = (counts[t] || 0) + 1;
+            });
+
+            const container = document.getElementById('summary-items');
+            if (Object.keys(counts).length === 0) {
+                container.innerHTML = '<span style="color: var(--text-secondary); font-size: 0.9em;">Nenhum contato adicionado ainda.</span>';
+                return;
+            }
+
+            container.innerHTML = Object.entries(counts).map(([tipo, qty]) =>
+                `<span class="summary-chip ${getClasseTipo(tipo)}">${tipo}: ${qty}</span>`
+            ).join('');
+        }
+
+        function atualizarBadge() {
+            const total = document.querySelectorAll('.contato-card').length;
+            const badge = document.getElementById('contact-count-badge');
+            badge.textContent = `${total} contato${total !== 1 ? 's' : ''}`;
+        }
+
+        /* ─── BUSCA ─────────────────────────────────────────── */
+        function filtrarContatos() {
+            const termo = document.getElementById('searchInput').value.toLowerCase().trim();
+            document.getElementById('search-term').textContent = termo;
+            const cards = document.querySelectorAll('.contato-card');
+            let visiveis = 0;
+
+            cards.forEach(card => {
+                const inputs = card.querySelectorAll('input, select, textarea');
+                const texto = Array.from(inputs).map(i => i.value).join(' ').toLowerCase();
+                const match = !termo || texto.includes(termo);
+                card.classList.toggle('hidden', !match);
+                if (match) visiveis++;
+            });
+
+            document.getElementById('empty-state').classList.toggle('visible', visiveis === 0 && termo !== '');
+        }
+
+        /* ─── AUTO-SAVE ─────────────────────────────────────── */
+        let saveTimeout;
+        function autoSave() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                const dados = coletarDadosRaw();
+                localStorage.setItem('formulario_ss', JSON.stringify(dados));
+                atualizarResumo();
+                atualizarBadge();
+            }, 600);
+        }
+
+        function coletarDadosRaw() {
+            const empresa = document.getElementById('nomeCliente').value;
+            const contatos = [];
+            document.querySelectorAll('.contato-card').forEach(card => {
+                const inputs = card.querySelectorAll('input, select, textarea');
+                contatos.push({
+                    tipo: inputs[0].value,
+                    nome: inputs[1].value,
+                    email: inputs[2].value,
+                    telefone: inputs[3].value,
+                    cargo: inputs[4].value,
+                    observacoes: inputs[5].value
+                });
+            });
+            return { empresa, contatos };
+        }
+
+        function carregarSalvo() {
+            const raw = localStorage.getItem('formulario_ss');
+            if (!raw) return false;
+            try {
+                const dados = JSON.parse(raw);
+                document.getElementById('nomeCliente').value = dados.empresa || '';
+                (dados.contatos || []).forEach(c => adicionarContato(c));
+                return (dados.contatos || []).length > 0;
+            } catch { return false; }
+        }
+
+        /* ─── VALIDAÇÃO ─────────────────────────────────────── */
         function coletarDados() {
-            const nomeCliente = document.getElementById('nomeCliente').value.trim();
-            
-            if (!nomeCliente) {
-                alert('⚠️ Por favor, preencha o nome da empresa!');
+            const empresa = document.getElementById('nomeCliente').value.trim();
+            if (!empresa) {
+                document.getElementById('nomeCliente').classList.add('invalid');
+                setTimeout(() => document.getElementById('nomeCliente').classList.remove('invalid'), 1000);
+                showToast('Preencha o nome da empresa!', 'error');
+                return null;
+            }
+
+            const cards = document.querySelectorAll('.contato-card');
+            if (cards.length === 0) {
+                showToast('Adicione pelo menos um contato!', 'error');
                 return null;
             }
 
             const contatos = [];
-            const cards = document.querySelectorAll('.contato-card');
-            
-            if (cards.length === 0) {
-                alert('⚠️ Adicione pelo menos um contato!');
+            let temErro = false;
+
+            for (const card of cards) {
+                const inputs = card.querySelectorAll('input, select, textarea');
+                const tipo  = inputs[0].value;
+                const nome  = inputs[1].value.trim();
+                const email = inputs[2].value.trim();
+                const tel   = inputs[3].value.trim();
+                const cargo = inputs[4].value.trim();
+                const obs   = inputs[5].value.trim();
+
+                [inputs[1], inputs[2], inputs[3], inputs[4]].forEach(inp => {
+                    if (!inp.value.trim()) {
+                        inp.classList.add('invalid');
+                        setTimeout(() => inp.classList.remove('invalid'), 1000);
+                        temErro = true;
+                    }
+                });
+
+                if (!nome || !email || !tel || !cargo) { temErro = true; continue; }
+                contatos.push({ tipo, nome, email, telefone: tel, cargo, observacoes: obs });
+            }
+
+            if (temErro) {
+                showToast('Preencha todos os campos obrigatórios!', 'error');
                 return null;
             }
-            
-            for (let card of cards) {
-                const inputs = card.querySelectorAll('input, select, textarea');
-                const tipo = inputs[0].value;
-                const nome = inputs[1].value.trim();
-                const email = inputs[2].value.trim();
-                const telefone = inputs[3].value.trim();
-                const cargo = inputs[4].value.trim();
-                const observacoes = inputs[5].value.trim();
-                
-                if (!nome || !email || !telefone || !cargo) {
-                    alert('⚠️ Por favor, preencha todos os campos obrigatórios (*) em todos os contatos!');
-                    return null;
-                }
-                
-                contatos.push({
-                    tipo, nome, email, telefone, cargo, observacoes
-                });
-            }
-            
-            return { nomeCliente, contatos };
+
+            return { nomeCliente: empresa, contatos };
         }
 
-        function enviarFormulario() {
+        /* ─── EXPORTAR CSV ──────────────────────────────────── */
+        function exportarCSV() {
             const dados = coletarDados();
-            
             if (!dados) return;
-            
-            // Criar CSV com BOM UTF-8
+
             let csv = 'Nome da Empresa,Nível Hierárquico,Nome Completo,Email,Telefone,Cargo/Posição,Observações\n';
-            
-            dados.contatos.forEach(contato => {
-                const linha = [
-                    dados.nomeCliente,
-                    contato.tipo,
-                    contato.nome,
-                    contato.email,
-                    contato.telefone,
-                    contato.cargo,
-                    contato.observacoes
-                ].map(campo => `"${campo.replace(/"/g, '""')}"`).join(',');
-                csv += linha + '\n';
+            dados.contatos.forEach(c => {
+                csv += [dados.nomeCliente, c.tipo, c.nome, c.email, c.telefone, c.cargo, c.observacoes]
+                    .map(v => `"${(v || '').replace(/"/g, '""')}"`)
+                    .join(',') + '\n';
             });
-            
-            // Download do arquivo
-            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            const url = URL.createObjectURL(blob);
-            link.href = url;
-            link.download = `estrutura_organizacional_${dados.nomeCliente.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.csv`;
-            link.click();
-            URL.revokeObjectURL(url);
-            
-            // Mostrar mensagem de sucesso
-            const alertaExistente = document.querySelector('.alert-success');
-            if (alertaExistente) {
-                alertaExistente.remove();
-            }
-            
-            const container = document.querySelector('.container');
-            const alertHTML = `
-                <div class="alert alert-success">
-                    ✅ <strong>Estrutura Organizacional gerada com sucesso!</strong><br>
-                    O arquivo CSV foi baixado automaticamente com ${dados.contatos.length} contato(s).<br>
-                    Envie este arquivo por email ou compartilhe conforme necessário.
-                </div>
-            `;
-            container.insertAdjacentHTML('afterbegin', alertHTML);
-            
-            // Scroll para o topo
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            baixarArquivo(
+                '\ufeff' + csv,
+                `estrutura_organizacional_${dados.nomeCliente.replace(/\s+/g,'_')}_${hoje()}.csv`,
+                'text/csv;charset=utf-8;'
+            );
+            showToast(`CSV gerado com ${dados.contatos.length} contato(s)!`, 'success');
         }
 
-        // Adicionar primeiro contato automaticamente
-        adicionarContato();
+        /* ─── EXPORTAR JSON ─────────────────────────────────── */
+        function exportarJSON() {
+            const dados = coletarDados();
+            if (!dados) return;
+
+            const payload = {
+                empresa: dados.nomeCliente,
+                geradoEm: new Date().toISOString(),
+                totalContatos: dados.contatos.length,
+                contatos: dados.contatos
+            };
+
+            baixarArquivo(
+                JSON.stringify(payload, null, 2),
+                `estrutura_organizacional_${dados.nomeCliente.replace(/\s+/g,'_')}_${hoje()}.json`,
+                'application/json'
+            );
+            showToast(`JSON gerado com ${dados.contatos.length} contato(s)!`, 'success');
+        }
+
+        function baixarArquivo(conteudo, nome, tipo) {
+            const blob = new Blob([conteudo], { type: tipo });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = nome;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        function hoje() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        /* ─── LIMPAR ────────────────────────────────────────── */
+        function confirmarLimpar() {
+            if (!confirm('Tem certeza que deseja limpar todo o formulário? Esta ação não pode ser desfeita.')) return;
+            document.getElementById('nomeCliente').value = '';
+            document.getElementById('contatos-container').innerHTML = '';
+            contatoCount = 0;
+            localStorage.removeItem('formulario_ss');
+            adicionarContato();
+            showToast('Formulário limpo com sucesso.', 'warning');
+        }
+
+        /* ─── INIT ──────────────────────────────────────────── */
+        carregarTema();
+        const carregou = carregarSalvo();
+        if (!carregou) adicionarContato();
+        else showToast('Rascunho anterior carregado!', 'info');
     </script>
 </body>
 </html>
